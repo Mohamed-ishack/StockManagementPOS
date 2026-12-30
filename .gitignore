@@ -1,0 +1,18 @@
+# Environment files
+.env
+.env.local
+
+# Build artifacts
+backend/target/
+frontend/dist/
+frontend/node_modules/
+
+# Logs
+*.log
+logs/
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+.DS_Store

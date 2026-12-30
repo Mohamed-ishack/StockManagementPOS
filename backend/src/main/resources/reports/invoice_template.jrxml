@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="InvoiceReport" pageWidth="595" pageHeight="842" columnWidth="555"
+              leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20"
+              uuid="c3b84192-36c9-4a94-9f22-3860bb4d1b91">
+
+    <parameter name="businessName" class="java.lang.String"/>
+    <parameter name="businessAddress" class="java.lang.String"/>
+    <parameter name="businessPhone" class="java.lang.String"/>
+    <parameter name="businessEmail" class="java.lang.String"/>
+    <parameter name="businessGst" class="java.lang.String"/>
+    <parameter name="invoiceTitle" class="java.lang.String"/>
+    <parameter name="invoiceNumber" class="java.lang.String"/>
+    <parameter name="invoiceDate" class="java.lang.String"/>
+    <parameter name="partyType" class="java.lang.String"/>
+    <parameter name="partyName" class="java.lang.String"/>
+    <parameter name="partyAddress" class="java.lang.String"/>
+    <parameter name="partyPhone" class="java.lang.String"/>
+    <parameter name="partyEmail" class="java.lang.String"/>
+    <parameter name="partyGst" class="java.lang.String"/>
+    <parameter name="subtotal" class="java.lang.String"/>
+    <parameter name="discount" class="java.lang.String"/>
+    <parameter name="taxAmount" class="java.lang.String"/>
+    <parameter name="grandTotal" class="java.lang.String"/>
+    <parameter name="paymentMethod" class="java.lang.String"/>
+    <parameter name="paidAmount" class="java.lang.String"/>
+    <parameter name="balance" class="java.lang.String"/>
+    <parameter name="paymentStatus" class="java.lang.String"/>
+    <parameter name="thankYouMessage" class="java.lang.String"/>
+    <parameter name="termsAndConditions" class="java.lang.String"/>
+
+    <field name="productName" class="java.lang.String"/>
+    <field name="sku" class="java.lang.String"/>
+    <field name="quantity" class="java.lang.String"/>
+    <field name="rate" class="java.lang.String"/>
+    <field name="discount" class="java.lang.String"/>
+    <field name="tax" class="java.lang.String"/>
+    <field name="total" class="java.lang.String"/>
+
+    <title>
+        <band height="175">
+            <!-- Company Details (Left) -->
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="0" width="320" height="24" uuid="d1b11b01-1111-1111-1111-111111111111"/>
+                <textElement>
+                    <font size="16" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{businessName}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="24" width="320" height="15" forecolor="#475569" uuid="d1b11b02-1111-1111-1111-111111111111"/>
+                <textElement>
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{businessAddress}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="39" width="320" height="15" forecolor="#475569" uuid="d1b11b03-1111-1111-1111-111111111111"/>
+                <textElement>
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Phone: " + $P{businessPhone} + " | Email: " + $P{businessEmail}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="54" width="320" height="15" forecolor="#334155" uuid="d1b11b04-1111-1111-1111-111111111111"/>
+                <textElement>
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["GSTIN: " + $P{businessGst}]]></textFieldExpression>
+            </textField>
+
+            <!-- Invoice Details (Right) -->
+            <textField isBlankWhenNull="true">
+                <reportElement x="330" y="0" width="225" height="24" forecolor="#3730A3" uuid="d1b11b05-1111-1111-1111-111111111111"/>
+                <textElement textAlignment="Right">
+                    <font size="16" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{invoiceTitle}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="330" y="24" width="225" height="16" uuid="d1b11b06-1111-1111-1111-111111111111"/>
+                <textElement textAlignment="Right">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Invoice #: " + $P{invoiceNumber}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="330" y="40" width="225" height="15" forecolor="#475569" uuid="d1b11b07-1111-1111-1111-111111111111"/>
+                <textElement textAlignment="Right">
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Date: " + $P{invoiceDate}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="330" y="55" width="225" height="15" forecolor="#059669" uuid="d1b11b08-1111-1111-1111-111111111111"/>
+                <textElement textAlignment="Right">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Status: " + $P{paymentStatus}]]></textFieldExpression>
+            </textField>
+
+            <!-- Horizontal Divider -->
+            <line>
+                <reportElement x="0" y="78" width="555" height="1" forecolor="#CBD5E1" uuid="d1b11b09-1111-1111-1111-111111111111"/>
+            </line>
+
+            <!-- Bill To / Party Details Section -->
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="86" width="300" height="14" forecolor="#64748B" uuid="d1b11b10-1111-1111-1111-111111111111"/>
+                <textElement>
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{partyType}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="100" width="300" height="16" uuid="d1b11b11-1111-1111-1111-111111111111"/>
+                <textElement>
+                    <font size="11" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{partyName}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="116" width="300" height="14" forecolor="#475569" uuid="d1b11b12-1111-1111-1111-111111111111"/>
+                <textElement>
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{partyAddress}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="130" width="300" height="14" forecolor="#475569" uuid="d1b11b13-1111-1111-1111-111111111111"/>
+                <textElement>
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Phone: " + $P{partyPhone} + " | Email: " + $P{partyEmail}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="144" width="300" height="14" forecolor="#334155" uuid="d1b11b14-1111-1111-1111-111111111111"/>
+                <textElement>
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["GSTIN: " + $P{partyGst}]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+
+    <!-- Table Header -->
+    <columnHeader>
+        <band height="24">
+            <rectangle>
+                <reportElement mode="Opaque" x="0" y="0" width="555" height="24" backcolor="#1E293B" forecolor="#1E293B" uuid="d1b11b15-1111-1111-1111-111111111111"/>
+            </rectangle>
+            <staticText>
+                <reportElement x="8" y="4" width="160" height="16" forecolor="#FFFFFF" uuid="d1b11b16-1111-1111-1111-111111111111"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Product / Item Description]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="170" y="4" width="75" height="16" forecolor="#FFFFFF" uuid="d1b11b17-1111-1111-1111-111111111111"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[SKU]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="248" y="4" width="45" height="16" forecolor="#FFFFFF" uuid="d1b11b18-1111-1111-1111-111111111111"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Qty]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="296" y="4" width="65" height="16" forecolor="#FFFFFF" uuid="d1b11b19-1111-1111-1111-111111111111"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Rate]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="364" y="4" width="50" height="16" forecolor="#FFFFFF" uuid="d1b11b20-1111-1111-1111-111111111111"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Discount]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="416" y="4" width="45" height="16" forecolor="#FFFFFF" uuid="d1b11b21-1111-1111-1111-111111111111"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Tax %]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="464" y="4" width="85" height="16" forecolor="#FFFFFF" uuid="d1b11b22-1111-1111-1111-111111111111"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Total]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <!-- Detail Rows -->
+    <detail>
+        <band height="20">
+            <line>
+                <reportElement x="0" y="19" width="555" height="1" forecolor="#F1F5F9" uuid="d1b11b23-1111-1111-1111-111111111111"/>
+            </line>
+            <textField textAdjust="StretchHeight" isBlankWhenNull="true">
+                <reportElement x="8" y="2" width="160" height="16" uuid="d1b11b24-1111-1111-1111-111111111111"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="8" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{productName}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="170" y="2" width="75" height="16" forecolor="#64748B" uuid="d1b11b25-1111-1111-1111-111111111111"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{sku}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="248" y="2" width="45" height="16" uuid="d1b11b26-1111-1111-1111-111111111111"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="8" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{quantity}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="296" y="2" width="65" height="16" uuid="d1b11b27-1111-1111-1111-111111111111"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{rate}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="364" y="2" width="50" height="16" uuid="d1b11b28-1111-1111-1111-111111111111"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{discount}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="416" y="2" width="45" height="16" uuid="d1b11b29-1111-1111-1111-111111111111"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{tax}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="464" y="2" width="85" height="16" forecolor="#0F172A" uuid="d1b11b30-1111-1111-1111-111111111111"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="8" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{total}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+
+    <!-- Summary / Totals & Footer -->
+    <summary>
+        <band height="210">
+            <!-- Payment Details Box (Left) -->
+            <rectangle>
+                <reportElement x="0" y="12" width="260" height="85" backcolor="#F8FAFC" forecolor="#E2E8F0" uuid="d1b11b31-1111-1111-1111-111111111111"/>
+            </rectangle>
+            <staticText>
+                <reportElement x="12" y="18" width="130" height="14" forecolor="#64748B" uuid="d1b11b32-1111-1111-1111-111111111111"/>
+                <textElement>
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Payment Information]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="12" y="36" width="100" height="13" forecolor="#475569" uuid="d1b11b33-1111-1111-1111-111111111111"/>
+                <textElement><font size="8"/></textElement>
+                <text><![CDATA[Method:]]></text>
+            </staticText>
+            <textField isBlankWhenNull="true">
+                <reportElement x="115" y="36" width="135" height="13" uuid="d1b11b34-1111-1111-1111-111111111111"/>
+                <textElement textAlignment="Right"><font size="8" isBold="true"/></textElement>
+                <textFieldExpression><![CDATA[$P{paymentMethod}]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement x="12" y="51" width="100" height="13" forecolor="#475569" uuid="d1b11b35-1111-1111-1111-111111111111"/>
+                <textElement><font size="8"/></textElement>
+                <text><![CDATA[Paid Amount:]]></text>
+            </staticText>
+            <textField isBlankWhenNull="true">
+                <reportElement x="115" y="51" width="135" height="13" forecolor="#059669" uuid="d1b11b36-1111-1111-1111-111111111111"/>
+                <textElement textAlignment="Right"><font size="8" isBold="true"/></textElement>
+                <textFieldExpression><![CDATA[$P{paidAmount}]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement x="12" y="66" width="100" height="13" forecolor="#475569" uuid="d1b11b37-1111-1111-1111-111111111111"/>
+                <textElement><font size="8"/></textElement>
+                <text><![CDATA[Balance Due:]]></text>
+            </staticText>
+            <textField isBlankWhenNull="true">
+                <reportElement x="115" y="66" width="135" height="13" forecolor="#DC2626" uuid="d1b11b38-1111-1111-1111-111111111111"/>
+                <textElement textAlignment="Right"><font size="8" isBold="true"/></textElement>
+                <textFieldExpression><![CDATA[$P{balance}]]></textFieldExpression>
+            </textField>
+
+            <!-- Invoice Totals Box (Right) -->
+            <rectangle>
+                <reportElement x="295" y="12" width="260" height="98" backcolor="#FFFFFF" forecolor="#E2E8F0" uuid="d1b11b39-1111-1111-1111-111111111111"/>
+            </rectangle>
+            <staticText>
+                <reportElement x="307" y="18" width="100" height="14" forecolor="#475569" uuid="d1b11b40-1111-1111-1111-111111111111"/>
+                <textElement><font size="9"/></textElement>
+                <text><![CDATA[Subtotal:]]></text>
+            </staticText>
+            <textField isBlankWhenNull="true">
+                <reportElement x="415" y="18" width="130" height="14" uuid="d1b11b41-1111-1111-1111-111111111111"/>
+                <textElement textAlignment="Right"><font size="9"/></textElement>
+                <textFieldExpression><![CDATA[$P{subtotal}]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement x="307" y="35" width="100" height="14" forecolor="#475569" uuid="d1b11b42-1111-1111-1111-111111111111"/>
+                <textElement><font size="9"/></textElement>
+                <text><![CDATA[Discount:]]></text>
+            </staticText>
+            <textField isBlankWhenNull="true">
+                <reportElement x="415" y="35" width="130" height="14" uuid="d1b11b43-1111-1111-1111-111111111111"/>
+                <textElement textAlignment="Right"><font size="9"/></textElement>
+                <textFieldExpression><![CDATA[$P{discount}]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement x="307" y="52" width="100" height="14" forecolor="#475569" uuid="d1b11b44-1111-1111-1111-111111111111"/>
+                <textElement><font size="9"/></textElement>
+                <text><![CDATA[Tax (GST):]]></text>
+            </staticText>
+            <textField isBlankWhenNull="true">
+                <reportElement x="415" y="52" width="130" height="14" uuid="d1b11b45-1111-1111-1111-111111111111"/>
+                <textElement textAlignment="Right"><font size="9"/></textElement>
+                <textFieldExpression><![CDATA[$P{taxAmount}]]></textFieldExpression>
+            </textField>
+
+            <!-- Grand Total Highlight -->
+            <line>
+                <reportElement x="307" y="70" width="238" height="1" forecolor="#E2E8F0" uuid="d1b11b46-1111-1111-1111-111111111111"/>
+            </line>
+            <staticText>
+                <reportElement x="307" y="77" width="100" height="20" forecolor="#0F172A" uuid="d1b11b47-1111-1111-1111-111111111111"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="11" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Grand Total:]]></text>
+            </staticText>
+            <textField isBlankWhenNull="true">
+                <reportElement x="415" y="77" width="130" height="20" forecolor="#3730A3" uuid="d1b11b48-1111-1111-1111-111111111111"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="12" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{grandTotal}]]></textFieldExpression>
+            </textField>
+
+            <!-- Footer Line -->
+            <line>
+                <reportElement x="0" y="125" width="555" height="1" forecolor="#CBD5E1" uuid="d1b11b49-1111-1111-1111-111111111111"/>
+            </line>
+
+            <!-- Thank You Message -->
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="132" width="555" height="16" forecolor="#475569" uuid="d1b11b50-1111-1111-1111-111111111111"/>
+                <textElement textAlignment="Center">
+                    <font size="9" isBold="true" isItalic="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{thankYouMessage}]]></textFieldExpression>
+            </textField>
+
+            <!-- Terms and Conditions -->
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="152" width="555" height="45" forecolor="#64748B" uuid="d1b11b51-1111-1111-1111-111111111111"/>
+                <textElement textAlignment="Left">
+                    <font size="7"/>
+                </textElement>
+                <textFieldExpression><![CDATA["TERMS & CONDITIONS:\n" + $P{termsAndConditions}]]></textFieldExpression>
+            </textField>
+        </band>
+    </summary>
+</jasperReport>
