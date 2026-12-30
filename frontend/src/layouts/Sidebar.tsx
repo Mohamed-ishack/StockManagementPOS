@@ -18,6 +18,8 @@ import {
   UserCog,
   Settings,
   Store,
+  CalendarCheck2,
+  Clock,
   X,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -52,6 +54,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
     { label: 'Suppliers', path: '/suppliers', icon: <Truck className="w-5 h-5" />, roles: ['ADMIN', 'MANAGER'] },
     { label: 'Payments', path: '/payments', icon: <CreditCard className="w-5 h-5" /> },
     { label: 'Expenses', path: '/expenses', icon: <Wallet className="w-5 h-5" />, roles: ['ADMIN', 'MANAGER'] },
+    { label: 'Attendance', path: '/attendance', icon: <CalendarCheck2 className="w-5 h-5" />, roles: ['ADMIN', 'MANAGER'] },
+    { label: 'My Attendance', path: '/my-attendance', icon: <Clock className="w-5 h-5" /> },
     { label: 'Reports', path: '/reports', icon: <BarChart3 className="w-5 h-5" />, roles: ['ADMIN', 'MANAGER'] },
     { label: 'User Management', path: '/users', icon: <UserCog className="w-5 h-5" />, roles: ['ADMIN'] },
     { label: 'Business Settings', path: '/settings', icon: <Settings className="w-5 h-5" />, roles: ['ADMIN'] },

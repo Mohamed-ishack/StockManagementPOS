@@ -12,6 +12,7 @@ public enum AuditAction {
     STOCK_ADJUSTMENT,
     PAYMENT,
     EXPENSE,
+    ATTENDANCE,
     PASSWORD_CHANGE,
     USER_CHANGE,
     SETTINGS_CHANGE,

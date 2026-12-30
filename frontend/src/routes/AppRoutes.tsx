@@ -32,6 +32,8 @@ const SupplierList = lazy(() => import('../pages/suppliers/SupplierList').then(m
 const PaymentList = lazy(() => import('../pages/payments/PaymentList').then(m => ({ default: m.PaymentList })));
 const UserList = lazy(() => import('../pages/users/UserList').then(m => ({ default: m.UserList })));
 const ExpenseList = lazy(() => import('../pages/expenses/ExpenseList').then(m => ({ default: m.ExpenseList })));
+const AttendancePage = lazy(() => import('../pages/attendance/AttendancePage').then(m => ({ default: m.AttendancePage })));
+const MyAttendancePage = lazy(() => import('../pages/attendance/MyAttendancePage').then(m => ({ default: m.MyAttendancePage })));
 
 const RouteLoadingFallback: React.FC = () => (
   <div className="flex h-96 items-center justify-center">
@@ -74,6 +76,7 @@ export const AppRoutes: React.FC = () => {
             <Route path="/returns" element={<ReturnsPage />} />
             <Route path="/customers" element={<CustomerList />} />
             <Route path="/payments" element={<PaymentList />} />
+            <Route path="/my-attendance" element={<MyAttendancePage />} />
 
             {/* Manager & Admin Only Routes */}
             <Route element={<ProtectedRoute allowedRoles={['ADMIN', 'MANAGER']} />}>
@@ -83,6 +86,7 @@ export const AppRoutes: React.FC = () => {
               <Route path="/purchases/:id/invoice" element={<PurchaseInvoicePage />} />
               <Route path="/suppliers" element={<SupplierList />} />
               <Route path="/expenses" element={<ExpenseList />} />
+              <Route path="/attendance" element={<AttendancePage />} />
               <Route path="/reports" element={<ReportsPage />} />
             </Route>
 

@@ -1073,3 +1073,185 @@ export interface ExpenseSummary {
 }
 
 
+
+// ==========================================
+// EMPLOYEE & ATTENDANCE MODULE TYPES
+// ==========================================
+export type AttendanceStatus = 'PRESENT' | 'ABSENT' | 'HALF_DAY' | 'LATE' | 'ON_LEAVE';
+
+export interface Employee {
+  id: number;
+  employeeCode: string;
+  firstName: string;
+  lastName: string;
+  fullName: string;
+  email?: string;
+  phone: string;
+  department?: string;
+  designation?: string;
+  joiningDate: string;
+  monthlySalary: number;
+  address?: string;
+  userId?: number;
+  username?: string;
+  active: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface EmployeeOption {
+  id: number;
+  employeeCode: string;
+  fullName: string;
+  department?: string;
+  designation?: string;
+}
+
+export interface EmployeeFormData {
+  employeeCode?: string;
+  firstName: string;
+  lastName: string;
+  email?: string;
+  phone: string;
+  department?: string;
+  designation?: string;
+  joiningDate: string;
+  monthlySalary?: number;
+  address?: string;
+  userId?: number | null;
+  active?: boolean;
+}
+
+export interface EmployeeFilterParams {
+  department?: string;
+  active?: boolean;
+  search?: string;
+  page?: number;
+  size?: number;
+  sort?: string;
+}
+
+export interface AttendanceRecord {
+  id: number;
+  employeeId: number;
+  employeeCode: string;
+  employeeName: string;
+  department?: string;
+  designation?: string;
+  attendanceDate: string;
+  status: AttendanceStatus;
+  checkInTime?: string | null;
+  checkOutTime?: string | null;
+  workingHours?: number | null;
+  notes?: string | null;
+  markedBy: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AttendanceMarkRequest {
+  employeeId: number;
+  attendanceDate: string;
+  status: AttendanceStatus;
+  checkInTime?: string | null;
+  checkOutTime?: string | null;
+  notes?: string | null;
+}
+
+export interface AttendanceBulkEntry {
+  employeeId: number;
+  status: AttendanceStatus;
+  checkInTime?: string | null;
+  checkOutTime?: string | null;
+  notes?: string | null;
+}
+
+export interface AttendanceBulkRequest {
+  attendanceDate: string;
+  entries: AttendanceBulkEntry[];
+}
+
+export interface AttendanceFilterParams {
+  employeeId?: number;
+  department?: string;
+  status?: AttendanceStatus | string;
+  startDate?: string;
+  endDate?: string;
+  search?: string;
+  page?: number;
+  size?: number;
+  sort?: string;
+}
+
+export interface DailyRosterEntry {
+  employeeId: number;
+  employeeCode: string;
+  employeeName: string;
+  department?: string;
+  designation?: string;
+  attendanceId?: number | null;
+  status?: AttendanceStatus | null;
+  checkInTime?: string | null;
+  checkOutTime?: string | null;
+  workingHours?: number | null;
+  notes?: string | null;
+  markedBy?: string | null;
+}
+
+export interface DailyRosterResponse {
+  date: string;
+  totalEmployees: number;
+  markedCount: number;
+  unmarkedCount: number;
+  presentCount: number;
+  absentCount: number;
+  lateCount: number;
+  halfDayCount: number;
+  onLeaveCount: number;
+  entries: DailyRosterEntry[];
+}
+
+export interface EmployeeAttendanceSummaryRow {
+  employeeId: number;
+  employeeCode: string;
+  employeeName: string;
+  department?: string;
+  designation?: string;
+  presentDays: number;
+  lateDays: number;
+  halfDays: number;
+  absentDays: number;
+  onLeaveDays: number;
+  totalMarkedDays: number;
+  totalWorkingHours: number;
+  attendancePercentage: number;
+}
+
+export interface AttendanceSummaryResponse {
+  startDate: string;
+  endDate: string;
+  totalActiveEmployees: number;
+  totalRecords: number;
+  presentCount: number;
+  absentCount: number;
+  lateCount: number;
+  halfDayCount: number;
+  onLeaveCount: number;
+  totalWorkingHours: number;
+  averageAttendanceRate: number;
+  employeeSummaries: EmployeeAttendanceSummaryRow[];
+}
+
+export interface MyAttendanceResponse {
+  linked: boolean;
+  employee?: Employee | null;
+  todayDate: string;
+  todayRecord?: AttendanceRecord | null;
+  recentRecords: AttendanceRecord[];
+  presentThisMonth: number;
+  lateThisMonth: number;
+  absentThisMonth: number;
+  halfDayThisMonth: number;
+  onLeaveThisMonth: number;
+  hoursThisMonth: number;
+}

@@ -89,12 +89,19 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.DELETE, "/api/settings", "/api/settings/**", "/api/v1/settings", "/api/v1/settings/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/settings", "/api/settings/**", "/api/v1/settings", "/api/v1/settings/**").hasAnyRole("ADMIN", "MANAGER", "STAFF", "CASHIER")
 
-                        // 3. Purchases, Suppliers, Expenses & Reports (ADMIN, MANAGER)
+                        // 3. Employee Attendance Self-Service (must precede /api/attendance/**)
+                        .requestMatchers("/api/attendance/me", "/api/attendance/me/**",
+                                         "/api/v1/attendance/me", "/api/v1/attendance/me/**")
+                        .hasAnyRole("ADMIN", "MANAGER", "STAFF", "CASHIER")
+
+                        // 4. Purchases, Suppliers, Expenses, Reports, Employees & Attendance (ADMIN, MANAGER)
                         .requestMatchers(
                                 "/api/purchases", "/api/purchases/**", "/api/v1/purchases", "/api/v1/purchases/**",
                                 "/api/suppliers", "/api/suppliers/**", "/api/v1/suppliers", "/api/v1/suppliers/**",
                                 "/api/expenses", "/api/expenses/**", "/api/v1/expenses", "/api/v1/expenses/**",
-                                "/api/reports", "/api/reports/**", "/api/v1/reports", "/api/v1/reports/**"
+                                "/api/reports", "/api/reports/**", "/api/v1/reports", "/api/v1/reports/**",
+                                "/api/employees", "/api/employees/**", "/api/v1/employees", "/api/v1/employees/**",
+                                "/api/attendance", "/api/attendance/**", "/api/v1/attendance", "/api/v1/attendance/**"
                         ).hasAnyRole("ADMIN", "MANAGER")
 
                         // 4. Products & Stock: Catalog reads allowed for CASHIER (for POS), mutations for ADMIN, MANAGER, STAFF
